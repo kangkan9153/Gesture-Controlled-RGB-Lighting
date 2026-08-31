@@ -1,0 +1,69 @@
+#define TRIG 9
+#define ECHO 10
+
+#define RED 3
+#define GREEN 5
+#define BLUE 6
+
+long duration;
+int distance;
+
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+
+  pinMode(RED, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+  pinMode(BLUE, OUTPUT);
+
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Measure distance
+  digitalWrite(TRIG, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+
+  duration = pulseIn(ECHO, HIGH);
+  distance = duration * 0.034 / 2;
+
+  Serial.println(distance);
+
+  // Gesture control
+  if (distance < 10) {
+    // RED
+    setColor(255, 0, 0);
+  }
+  else if (distance < 20) {
+    // GREEN
+    setColor(0, 255, 0);
+  }
+  else if (distance < 30) {
+    // BLUE
+    setColor(0, 0, 255);
+  }
+  else if (distance < 40) {
+    // PURPLE
+    setColor(255, 0, 255);
+  }
+  else if (distance < 50) {
+    // YELLOW
+    setColor(255, 255, 0);
+  }
+  else {
+    // OFF
+    setColor(0, 0, 0);
+  }
+
+  delay(100);
+}
+
+void setColor(int r, int g, int b) {
+  analogWrite(RED, r);
+  analogWrite(GREEN, g);
+  analogWrite(BLUE, b);
+}
